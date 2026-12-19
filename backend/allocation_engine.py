@@ -46,7 +46,19 @@ def _whole_number(value, field):
         raise ValueError(f"{field} must be a whole number.")
 
     return int(number)
+def calculate_risk_score(severity, vulnerability, criticality,
+                         occupancy_score, duration_score):
+    """Calculate the weighted risk score on a 0–100 scale."""
 
+    score = (
+        severity * WEIGHTS["disruption_severity"]
+        + vulnerability * WEIGHTS["occupant_vulnerability"]
+        + criticality * WEIGHTS["facility_criticality"]
+        + occupancy_score * WEIGHTS["occupancy"]
+        + duration_score * WEIGHTS["duration"]
+    )
+
+    return round(score * 20, 1)
 
 def classify_risk(score):
     if score >= 80:
@@ -186,13 +198,13 @@ def allocate_resources(scenario):
         duration_score = min(5.0, duration / 12 * 5)
 
         # Explainable weighted risk score.
-        score = (
-            severity / 5 * WEIGHTS["disruption_severity"] * 100
-            + vulnerability / 5 * WEIGHTS["occupant_vulnerability"] * 100
-            + criticality / 5 * WEIGHTS["facility_criticality"] * 100
-            + occupancy_score / 5 * WEIGHTS["occupancy"] * 100
-            + duration_score / 5 * WEIGHTS["duration"] * 100
-        )
+        score = calculate_risk_score(
+            severity / 5,
+            vulnerability / 5,
+            criticality / 5,
+            occupancy_score / 5,
+            duration_score / 5,
+    )
 
         score = round(score, 1)
 
