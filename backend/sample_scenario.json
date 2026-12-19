@@ -1,0 +1,36 @@
+{
+  "scenario_name": "Campus cold-wave drill",
+  "inventory": {
+    "blankets": 100,
+    "portable_heaters": 10
+  },
+  "buildings": [
+    {
+      "name": "Hostel A",
+      "occupants_affected": 120,
+      "disruption_severity": 5,
+      "occupant_vulnerability": 4,
+      "facility_criticality": 5,
+      "estimated_duration_hours": 10,
+      "demand": {"blankets": 70, "portable_heaters": 6}
+    },
+    {
+      "name": "Hostel B",
+      "occupants_affected": 90,
+      "disruption_severity": 4,
+      "occupant_vulnerability": 3,
+      "facility_criticality": 4,
+      "estimated_duration_hours": 8,
+      "demand": {"blankets": 55, "portable_heaters": 5}
+    },
+    {
+      "name": "Library",
+      "occupants_affected": 45,
+      "disruption_severity": 3,
+      "occupant_vulnerability": 2,
+      "facility_criticality": 3,
+      "estimated_duration_hours": 5,
+      "demand": {"blankets": 20, "portable_heaters": 2}
+    }
+  ]
+}
