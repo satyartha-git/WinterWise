@@ -170,7 +170,7 @@ async function viewHistoryReport(id) {
         <a className="nav-item" href="#results">â—ˆ Results & Allocation</a>
         <a className="nav-item" href="#history">â—· Simulation History</a>
         <a className="nav-item" href="#compare">
-  â‡„ Compare Simulations
+  „ Compare Simulations
 </a>
 
         <div className="sidebar-bottom">
