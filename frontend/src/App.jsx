@@ -32,7 +32,7 @@ export default function App() {
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [apiUrl, setApiUrl] = useState("http://127.0.0.1:8000");
+  const [apiUrl, setApiUrl] = useState("https://winterwise.onrender.com");
 
   const totalPeople = useMemo(
     () => scenario.buildings.reduce((sum, b) => sum + Number(b.occupants_affected || 0), 0),
