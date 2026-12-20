@@ -58,7 +58,7 @@ def calculate_risk_score(severity, vulnerability, criticality,
         + duration_score * WEIGHTS["duration"]
     )
 
-    return round(score * 20, 1)
+    return round(score * 100, 1)
 
 def classify_risk(score):
     if score >= 80:
